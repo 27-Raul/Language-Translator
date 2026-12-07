@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"/>
+  <title>AI Voice Translator | Speak or Type → English</title>
+  <meta name="description" content="AI-powered translator — speak or type in any language and get an instant English translation with text-to-speech playback."/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+  <!-- Animated background orbs -->
+  <div class="bg-orbs" aria-hidden="true">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
+
+  <div class="container">
+
+    <!-- ── Header ── -->
+    <header class="header">
+      <div class="logo">
+        <span class="logo-icon">🌐</span>
+        <h1>VoiceTranslate <span class="badge">AI</span></h1>
+      </div>
+      <p class="tagline">Speak or type in any language — get English instantly</p>
+    </header>
+
+    <!-- ── Browser Compatibility Warning (shown only on unsupported browsers) ── -->
+    <div id="browserWarning" class="browser-warning hidden" role="alert">
+      <span class="warning-icon">📱</span>
+      <p id="warningText"></p>
+    </div>
+
+    <!-- ── Shared Language Selector ── -->
+    <div class="lang-card glass-card">
+      <label for="sourceLanguage" class="card-label">🗣️ My language is...</label>
+      <div class="select-wrapper">
+        <select id="sourceLanguage">
+          <option value="auto">🤖 Auto-Detect Language</option>
+          <optgroup label="Most Common">
+            <option value="hi">🇮🇳 Hindi</option>
+            <option value="es">🇪🇸 Spanish</option>
+            <option value="fr">🇫🇷 French</option>
+            <option value="de">🇩🇪 German</option>
+            <option value="zh">🇨🇳 Chinese (Simplified)</option>
+            <option value="ja">🇯🇵 Japanese</option>
+            <option value="ar">🇸🇦 Arabic</option>
+            <option value="pt">🇧🇷 Portuguese</option>
+            <option value="ru">🇷🇺 Russian</option>
+            <option value="ko">🇰🇷 Korean</option>
+          </optgroup>
+          <optgroup label="More Languages">
+            <option value="it">🇮🇹 Italian</option>
+            <option value="nl">🇳🇱 Dutch</option>
+            <option value="pl">🇵🇱 Polish</option>
+            <option value="tr">🇹🇷 Turkish</option>
+            <option value="sv">🇸🇪 Swedish</option>
+            <option value="da">🇩🇰 Danish</option>
+            <option value="fi">🇫🇮 Finnish</option>
+            <option value="el">🇬🇷 Greek</option>
+            <option value="cs">🇨🇿 Czech</option>
+            <option value="ro">🇷🇴 Romanian</option>
+            <option value="hu">🇭🇺 Hungarian</option>
+            <option value="uk">🇺🇦 Ukrainian</option>
+            <option value="vi">🇻🇳 Vietnamese</option>
+            <option value="th">🇹🇭 Thai</option>
+            <option value="id">🇮🇩 Indonesian</option>
+            <option value="ms">🇲🇾 Malay</option>
+            <option value="bn">🇧🇩 Bengali</option>
+            <option value="ta-IN">🇮🇳 Tamil (India)</option>
+            <option value="ta">🇱🇰 Tamil (Sri Lanka)</option>
+            <option value="te">🇮🇳 Telugu</option>
+            <option value="mr">🇮🇳 Marathi</option>
+            <option value="ur">🇵🇰 Urdu</option>
+            <option value="fa">🇮🇷 Persian</option>
+            <option value="he">🇮🇱 Hebrew</option>
+            <option value="sw">🇰🇪 Swahili</option>
+          </optgroup>
+        </select>
+        <span class="select-arrow" aria-hidden="true">▾</span>
+      </div>
+    </div>
+
+    <!-- ── Mode Tab Switcher ── -->
+    <div class="mode-tabs" role="tablist" aria-label="Input mode">
+      <button id="tabVoice" class="mode-tab active" role="tab"
+              aria-selected="true" aria-controls="voicePanel">
+        <span class="tab-icon">🎙️</span> Voice Mode
+      </button>
+      <button id="tabType" class="mode-tab" role="tab"
+              aria-selected="false" aria-controls="typePanel">
+        <span class="tab-icon">⌨️</span> Type Mode
+      </button>
+    </div>
+
+    <!-- ══════════════════════════════════════
+         VOICE MODE PANEL
+    ══════════════════════════════════════ -->
+    <div id="voicePanel" class="mode-panel glass-card" role="tabpanel" aria-labelledby="tabVoice">
+      <div class="mic-visual">
+        <button id="micBtn" class="mic-btn" aria-label="Start recording" disabled>
+          <div class="mic-ring ring-3"></div>
+          <div class="mic-ring ring-2"></div>
+          <div class="mic-ring ring-1"></div>
+          <div class="mic-core">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"
+                 fill="currentColor" width="36" height="36" aria-hidden="true">
+              <path d="M12 14c1.66 0 3-1.34 3-3V5c0-1.66-1.34-3-3-3S9 3.34 9 5v6c0 1.66
+                       1.34 3 3 3zm5.91-3c-.49 0-.9.36-.98.85C16.52 14.2 14.47 16 12
+                       16s-4.52-1.8-4.93-4.15c-.08-.49-.49-.85-.98-.85-.61 0-1.09.54-1
+                       1.14.49 3 2.89 5.35 5.91 5.78V20c0 .55.45 1 1 1s1-.45
+                       1-1v-2.08c3.02-.43 5.42-2.78 5.91-5.78.1-.6-.39-1.14-1-1.14z"/>
+            </svg>
+          </div>
+        </button>
+      </div>
+
+      <div class="mic-status">
+        <div id="statusDot" class="status-dot idle"></div>
+        <p id="statusText" class="status-text">Initializing…</p>
+      </div>
+      <p class="voice-hint" id="voiceHint">
+        Press <kbd>Space</kbd> to start / stop &nbsp;·&nbsp; <kbd>S</kbd> to speak
+      </p>
+    </div>
+
+    <!-- ══════════════════════════════════════
+         TYPE MODE PANEL
+    ══════════════════════════════════════ -->
+    <div id="typePanel" class="mode-panel glass-card hidden" role="tabpanel" aria-labelledby="tabType">
+      <label for="typeInput" class="card-label">✏️ Type your text here</label>
+
+      <div class="textarea-wrapper">
+        <textarea
+          id="typeInput"
+          class="type-input"
+          placeholder="Type anything in your language…&#10;e.g.  नमस्ते  ·  Hola  ·  你好  ·  مرحبا  ·  Bonjour"
+          rows="5"
+          maxlength="1000"
+          aria-label="Text to translate"
+          spellcheck="false"
+          autocorrect="off"
+          autocapitalize="off"
+        ></textarea>
+        <div class="char-counter">
+          <span id="charCount">0</span> / 1000
+        </div>
+      </div>
+
+      <div class="type-actions">
+        <button id="clearTypeBtn" class="action-btn clear-btn" aria-label="Clear text">
+          🗑️ Clear
+        </button>
+        <button id="translateTypeBtn" class="action-btn translate-btn" aria-label="Translate text">
+          <span id="translateBtnIcon">🌐</span>
+          <span id="translateBtnText">Translate to English</span>
+        </button>
+      </div>
+      <p class="type-hint">Tip: <kbd>Ctrl</kbd> + <kbd>Enter</kbd> to translate quickly</p>
+    </div>
+
+    <!-- ══════════════════════════════════════
+         SHARED OUTPUT SECTION
+    ══════════════════════════════════════ -->
+    <div class="output-section">
+
+      <!-- Original -->
+      <div class="output-card glass-card">
+        <div class="output-header">
+          <span class="output-icon" aria-hidden="true">📝</span>
+          <span class="output-title">Original</span>
+          <div class="output-tags">
+            <span id="liveBadge" class="live-badge hidden" title="Real-time translation active"><span class="live-dot"></span> LIVE</span>
+            <span id="detectedLang" class="detected-badge hidden" title="Auto-detected language">
+              <span class="detected-label">Auto:</span>
+              <strong id="detectedLangName"></strong>
+            </span>
+          </div>
+          <button id="clearOriginal" class="icon-btn" title="Clear" aria-label="Clear">✕</button>
+        </div>
+        <div id="originalText" class="output-text placeholder-text" aria-live="polite">
+          Your input will appear here…
+        </div>
+      </div>
+
+      <!-- Arrow -->
+      <div class="translate-arrow" aria-hidden="true">
+        <div class="arrow-line"></div>
+        <div class="arrow-icon">⬇</div>
+        <div class="arrow-label">Translating to English</div>
+      </div>
+
+      <!-- Translation -->
+      <div class="output-card glass-card highlight-card">
+        <div class="output-header">
+          <span class="output-icon" aria-hidden="true">🇬🇧</span>
+          <span class="output-title">English Translation</span>
+          <div class="output-actions">
+            <button id="copyBtn" class="icon-btn" title="Copy" aria-label="Copy translation">📋</button>
+            <button id="speakToggleBtn" class="icon-btn speak-btn"
+                    title="Voice settings" aria-label="Toggle voice settings" disabled>🔊</button>
+          </div>
+        </div>
+        <div id="translatedText" class="output-text placeholder-text" aria-live="polite">
+          English translation will appear here…
+        </div>
+
+        <!-- Speak Controls -->
+        <div id="speakControls" class="speak-controls hidden">
+          <div class="speak-control-row">
+            <label for="voiceSelect" class="control-label">Voice</label>
+            <div class="select-wrapper small">
+              <select id="voiceSelect" class="mini-select">
+                <option>Loading…</option>
+              </select>
+              <span class="select-arrow" aria-hidden="true">▾</span>
+            </div>
+          </div>
+          <div class="speak-control-row">
+            <label for="rateSlider" class="control-label">Speed <span id="rateVal">1.0×</span></label>
+            <input type="range" id="rateSlider" min="0.5" max="2" step="0.1" value="1"
+                   class="slider" aria-label="Speech speed"/>
+          </div>
+          <div class="speak-control-row">
+            <label for="pitchSlider" class="control-label">Pitch <span id="pitchVal">1.0</span></label>
+            <input type="range" id="pitchSlider" min="0.5" max="2" step="0.1" value="1"
+                   class="slider" aria-label="Speech pitch"/>
+          </div>
+          <button id="playTranslationBtn" class="play-btn" aria-label="Speak translation">
+            <span id="playBtnIcon">▶</span>
+            <span id="playBtnText">Speak Translation</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── History ── -->
+    <div class="history-section glass-card">
+      <div class="history-header">
+        <span>📜 History</span>
+        <button id="clearHistory" class="icon-btn" aria-label="Clear all history">Clear All</button>
+      </div>
+      <div id="historyList" class="history-list" aria-live="polite">
+        <p class="empty-history">No translations yet. Start speaking or typing!</p>
+      </div>
+    </div>
+
+    <!-- Toast -->
+    <div id="toast" class="toast" role="alert" aria-live="assertive"></div>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <p>Built with ❤️ using Web Speech API &amp; MyMemory Translation</p>
+      <p class="footer-note">Voice Mode: Chrome / Edge (Android &amp; Desktop) &nbsp;·&nbsp; Type Mode: All browsers</p>
+    </footer>
+
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
